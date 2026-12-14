@@ -5,7 +5,7 @@
 
 
 # Pinned by digest, like actions by SHA: a tag can be moved. Dependabot (docker) updates it
-FROM node:24.22.3-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
+FROM node:24.24.0-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS build
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 HUSKY=0 NEXT_TELEMETRY_DISABLED=1
 RUN corepack enable
 WORKDIR /repo
@@ -18,7 +18,7 @@ COPY tsconfig.base.json ./
 # output: 'standalone' — server.js with only the files it uses (next.config.ts)
 RUN pnpm --filter @slotly/web build
 
-FROM node:24.22.3-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS runtime
+FROM node:24.24.0-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS runtime
 # The app runs with node alone: package managers are attack surface and scanner findings
 # (npm bundles its own undici, tar…), not features. Removed, not just unused
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-* \
